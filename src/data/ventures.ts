@@ -39,7 +39,6 @@ export const ventures: Venture[] = [
     name: 'The Greensman',
     blurb: "Freddy's landscaping business — I helped him get found and get organised.",
     links: [{ label: 'Website', href: 'https://thegreensmanlandscaping.co.uk/' }],
-    video: { src: '/media/greensman-v5.mp4', poster: '/freddy-greensman.jpg' },
     past: true,
   },
 ];
