@@ -8,7 +8,7 @@ title: string;
 description?: string;
 }
 
-const { title, description = 'Mike Trounce — startup consultant.' } = Astro.props;
+const { title, description = 'Mike Trounce — what I think, and what I’m up to.' } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = await getImage({ src: mikePhoto, width: 600, format: 'jpg' });
