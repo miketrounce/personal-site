@@ -53,12 +53,4 @@ export const ventures: Venture[] = [
       { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596430593709' },
     ],
   },
-  {
-    name: 'Exante Data',
-    role: 'Director of FlowPro',
-    image: '/ventures/exante.jpg',
-    logo: '/ventures/exante-logo.png',
-    links: [{ icon: 'website', label: 'Website', href: 'https://exantedata.com/' }],
-    past: true,
-  },
 ];
