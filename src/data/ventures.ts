@@ -17,23 +17,39 @@ export interface Venture {
 
 export const ventures: Venture[] = [
   {
+    name: 'Spruce Insight Consulting',
+    role: 'Co-founder',
+    links: [
+      { label: 'Website', href: 'https://spruceinsight.com/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/spruce-insight-consulting' },
+    ],
+  },
+  {
+    name: 'ZOOZ Drinks',
+    role: 'Strategic Advisor',
+    blurb:
+      "The UK's fastest-growing social elixir. We're raising £1.5m of follow-on money to increase the number of distribution points to 1,000 and then add Sainsbury's and Tesco.",
+    links: [
+      { label: 'Website', href: 'https://www.zoozdrinks.com/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/zoozdrinks' },
+      { label: 'Instagram', href: 'https://www.instagram.com/zoozdrink' },
+    ],
+  },
+  {
     name: 'Sunflower Gardens',
     role: 'Founder',
-    blurb: 'My gardening business.',
+    blurb: 'Gardening and landscaping business serving Surrey, Hampshire and West Sussex.',
     links: [
       { label: 'Website', href: 'https://sunflower-gardens.co.uk/' },
       // TODO: { label: 'Facebook', href: 'https://www.facebook.com/…' },
     ],
   },
   {
-    name: 'Spruce Insight Consulting',
-    links: [
-      // TODO: { label: 'LinkedIn', href: 'https://www.linkedin.com/company/…' },
-    ],
-  },
-  {
-    name: 'Zoos Drinks',
-    links: [],
+    name: 'Exante Data',
+    role: 'Director of FlowPro',
+    blurb: 'I directed FlowPro, a premium service powered by Exante Data.',
+    links: [{ label: 'Website', href: 'https://exantedata.com/' }],
+    past: true,
   },
   {
     name: 'The Greensman',

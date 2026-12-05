@@ -26,11 +26,9 @@ const earlier = ventures.filter((v) => v.past);
   <main id="main-content" class="page">
     <header class="profile">
       <Image class="avatar" src={mikePhoto} alt="Mike Trounce" width={240} height={240} />
-      <div>
-        <h1>Mike Trounce</h1>
-        <p class="tagline">What I think, and what I'm up to.</p>
-      </div>
+      <h1>Mike Trounce</h1>
     </header>
+    <p class="intro">I reckon AI will do a better job of doing all the jobs I've been doing for the last thirty years, so I'm all-in on people, relationships, trust, health, the great outdoors and not whacking the keys on a keyboard for the next thirty years.</p>
 
     <nav class="links" aria-label="Find me elsewhere">
       {profileLinks.map((l) => (
@@ -200,9 +198,11 @@ const earlier = ventures.filter((v) => v.past);
     line-height: 1.1;
     color: var(--ink);
   }
-  .tagline {
-    margin: 0.3rem 0 0;
-    color: var(--ink-faint);
+  .intro {
+    margin: 1.25rem 0 0;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    text-wrap: pretty;
   }
 
   .links {
