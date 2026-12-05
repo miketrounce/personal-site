@@ -39,20 +39,6 @@ const current = ventures.filter((v) => !v.past);
     <p class="intro">I reckon AI will do a better job of doing all the jobs I've been doing for the last thirty years, so I'm all-in on people, relationships, trust, health, the great outdoors and not whacking the keys on a keyboard for the next thirty years.</p>
 
     <section>
-      <h2 class="section-heading">How I think</h2>
-      <div class="intro-video">
-        <video preload="metadata" poster="/media/why-poster.jpg" playsinline>
-          <source src="/media/why.mp4" type="video/mp4" />
-        </video>
-        <span class="video-duration" aria-hidden="true"></span>
-        <span class="video-progress" aria-hidden="true"><span></span></span>
-        <button type="button" class="video-play-btn" aria-label="Play video">
-          <svg viewBox="0 0 24 24" fill="var(--ink)"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <section>
       <h2 class="section-heading">What I’m up to</h2>
       <ul class="tiles">
         {current.map((v) => <VentureCard venture={v} />)}
@@ -61,57 +47,6 @@ const current = ventures.filter((v) => !v.past);
 
   </main>
 
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('.intro-video').forEach(function (wrap) {
-        var video = wrap.querySelector('video');
-        var btn = wrap.querySelector('.video-play-btn');
-        var runtime = wrap.querySelector('.video-duration');
-        var progress = wrap.querySelector('.video-progress span');
-        if (!video || !btn) return;
-        function showRuntime() {
-          if (!runtime || !isFinite(video.duration)) return;
-          var secs = Math.round(video.duration);
-          runtime.textContent = Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
-        }
-        if (video.readyState >= 1) showRuntime();
-        video.addEventListener('loadedmetadata', showRuntime);
-        btn.addEventListener('click', function () { video.play(); });
-        // Playback starts clean; the browser's own controls only appear when asked for.
-        function showControls() {
-          video.controls = true;
-          wrap.classList.add('has-controls');
-        }
-        function reset() {
-          video.controls = false;
-          wrap.classList.remove('is-playing', 'has-controls');
-        }
-        video.addEventListener('click', function () {
-          if (video.controls) return;
-          if (video.paused) video.play(); else showControls();
-        });
-        video.addEventListener('pointermove', function (e) {
-          if (e.pointerType === 'mouse' && !video.paused && !video.controls) showControls();
-        });
-        video.addEventListener('play', function () {
-          wrap.classList.add('is-playing');
-          document.querySelectorAll('.intro-video video').forEach(function (v) {
-            if (v !== video) v.pause();
-          });
-        });
-        video.addEventListener('pause', function () {
-          if (!video.controls && !video.ended) reset();
-        });
-        video.addEventListener('timeupdate', function () {
-          if (progress && video.duration) progress.style.width = (video.currentTime / video.duration * 100) + '%';
-        });
-        video.addEventListener('ended', function () {
-          reset();
-          video.load();
-        });
-      });
-    });
-  </script>
 </Layout>
 
 <style>
@@ -214,87 +149,5 @@ const current = ventures.filter((v) => !v.past);
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
     }
-  }
-  section .intro-video {
-    max-width: 640px;
-  }
-
-  /* ---------- video ---------- */
-  .intro-video {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 1px solid var(--ink);
-    border-radius: 20px;
-    overflow: hidden;
-    background: #e8e8e6;
-  }
-  .intro-video video {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    cursor: pointer;
-  }
-  .video-play-btn {
-    position: absolute;
-    bottom: 0.75rem;
-    right: 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border: none;
-    border-radius: 999px;
-    background: #fff;
-    cursor: pointer;
-    transition: transform 0.15s ease;
-  }
-  .video-play-btn svg {
-    width: 14px;
-    height: 14px;
-    margin-left: 2px;
-  }
-  .video-play-btn:hover {
-    transform: scale(1.08);
-  }
-  .video-duration {
-    position: absolute;
-    bottom: 0.75rem;
-    left: 0.75rem;
-    padding: 0.3rem 0.55rem;
-    border-radius: 999px;
-    background: rgba(32, 35, 34, 0.7);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.04em;
-    color: #fff;
-    pointer-events: none;
-  }
-  .video-progress {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    display: none;
-    background: rgba(255, 255, 255, 0.25);
-    pointer-events: none;
-  }
-  .video-progress span {
-    display: block;
-    width: 0;
-    height: 100%;
-    background: #fff;
-  }
-  .intro-video.is-playing:not(.has-controls) .video-progress {
-    display: block;
-  }
-  .video-duration:empty,
-  .intro-video.is-playing .video-duration,
-  .intro-video.is-playing .video-play-btn {
-    display: none;
   }
 </style>
