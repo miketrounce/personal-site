@@ -1,18 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import VentureCard from '../components/VentureCard.astro';
 import mikePhoto from '../assets/mike.jpg';
 import { ventures } from '../data/ventures';
+import { icons } from '../data/icons';
 
 const profileLinks = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/michael-trounce/' },
-  { label: 'Facebook', href: 'https://www.facebook.com/michael.trounce.5' },
-  { label: 'Instagram', href: 'https://www.instagram.com/michaeltrounce/' },
-  { label: 'X', href: 'https://x.com/TrounceMichael' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@mike-trounce-growth-engineer' },
-  { label: 'GitHub', href: 'https://github.com/miketrounce/' },
-  { label: 'Email', href: 'mailto:trounceflow@gmail.com' },
-  { label: 'CV', href: '/michael-trounce-cv.pdf' },
+  { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/michael-trounce/' },
+  { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/michael.trounce.5' },
+  { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/michaeltrounce/' },
+  { icon: 'x', label: 'X', href: 'https://x.com/TrounceMichael' },
+  { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@mike-trounce-growth-engineer' },
+  { icon: 'github', label: 'GitHub', href: 'https://github.com/miketrounce/' },
+  { icon: 'email', label: 'Email', href: 'mailto:trounceflow@gmail.com' },
+  { icon: 'cv', label: 'CV', href: '/michael-trounce-cv.pdf' },
 ];
 
 const current = ventures.filter((v) => !v.past);
@@ -26,33 +28,21 @@ const earlier = ventures.filter((v) => v.past);
   <main id="main-content" class="page">
     <header class="profile">
       <Image class="avatar" src={mikePhoto} alt="Mike Trounce" width={240} height={240} />
-      <h1>Mike Trounce</h1>
+      <div>
+        <h1>Mike Trounce</h1>
+        <nav class="links" aria-label="Find me elsewhere">
+          {profileLinks.map((l) => (
+            <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={l.label} title={l.label} set:html={icons[l.icon]} />
+          ))}
+        </nav>
+      </div>
     </header>
     <p class="intro">I reckon AI will do a better job of doing all the jobs I've been doing for the last thirty years, so I'm all-in on people, relationships, trust, health, the great outdoors and not whacking the keys on a keyboard for the next thirty years.</p>
 
-    <nav class="links" aria-label="Find me elsewhere">
-      {profileLinks.map((l) => (
-        <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label}</a>
-      ))}
-    </nav>
-
     <section>
       <h2 class="section-heading">What I’m up to</h2>
-      <ul class="ventures">
-        {current.map((v) => (
-          <li class="venture">
-            <div class="venture-head">
-              <h3>{v.name}</h3>
-              {v.role && <span class="role">{v.role}</span>}
-            </div>
-            {v.blurb && <p>{v.blurb}</p>}
-            {v.links.length > 0 && (
-              <div class="venture-links">
-                {v.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
-              </div>
-            )}
-          </li>
-        ))}
+      <ul class="tiles">
+        {current.map((v) => <VentureCard venture={v} />)}
       </ul>
     </section>
 
@@ -73,33 +63,8 @@ const earlier = ventures.filter((v) => v.past);
     {earlier.length > 0 && (
       <section>
         <h2 class="section-heading">Earlier work</h2>
-        <ul class="ventures">
-          {earlier.map((v) => (
-            <li class="venture">
-              <div class="venture-head">
-                <h3>{v.name}</h3>
-                {v.role && <span class="role">{v.role}</span>}
-              </div>
-              {v.blurb && <p>{v.blurb}</p>}
-              {v.video && (
-                <div class="intro-video">
-                  <video preload="metadata" poster={v.video.poster} playsinline>
-                    <source src={v.video.src} type="video/mp4" />
-                  </video>
-                  <span class="video-duration" aria-hidden="true"></span>
-                  <span class="video-progress" aria-hidden="true"><span></span></span>
-                  <button type="button" class="video-play-btn" aria-label={`Play the ${v.name} video`}>
-                    <svg viewBox="0 0 24 24" fill="var(--ink)"><path d="M8 5v14l11-7z"/></svg>
-                  </button>
-                </div>
-              )}
-              {v.links.length > 0 && (
-                <div class="venture-links">
-                  {v.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
-                </div>
-              )}
-            </li>
-          ))}
+        <ul class="tiles">
+          {earlier.map((v) => <VentureCard venture={v} />)}
         </ul>
       </section>
     )}
@@ -172,7 +137,7 @@ const earlier = ventures.filter((v) => v.past);
   }
 
   .page {
-    max-width: 720px;
+    max-width: 960px;
     margin: 0 auto;
     padding: clamp(2rem, 6vh, 4rem) 1rem 4rem;
   }
@@ -181,11 +146,11 @@ const earlier = ventures.filter((v) => v.past);
   .profile {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: clamp(1rem, 3vw, 1.75rem);
   }
   .avatar {
-    width: 96px;
-    height: 96px;
+    width: clamp(96px, 18vw, 140px);
+    height: clamp(96px, 18vw, 140px);
     flex: none;
     border-radius: 999px;
     border: 1px solid var(--ink);
@@ -193,42 +158,47 @@ const earlier = ventures.filter((v) => v.past);
     object-position: center 20%;
   }
   h1 {
-    font-size: clamp(2rem, 6vw, 2.8rem);
+    font-size: clamp(2rem, 6vw, 3.2rem);
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1.05;
     color: var(--ink);
   }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    transition: transform 0.15s ease;
+  }
+  .links a:hover {
+    transform: translateY(-2px) scale(1.08);
+  }
+  .links :global(svg) {
+    width: 17px;
+    height: 17px;
+  }
   .intro {
-    margin: 1.25rem 0 0;
-    font-size: 1.1rem;
+    max-width: 640px;
+    margin: 1.5rem 0 0;
+    padding-left: 1rem;
+    border-left: 3px solid #f5b700;
+    font-size: 1.05rem;
     color: var(--ink-soft);
     text-wrap: pretty;
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1.5rem 0 3rem;
-  }
-  .links a {
-    padding: 0.4rem 0.85rem;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    background: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .links a:hover {
-    background: var(--ink);
-    color: #fff;
-  }
-
   /* ---------- sections ---------- */
-  section + section {
+  section {
     margin-top: 3rem;
   }
   .section-heading {
@@ -240,56 +210,22 @@ const earlier = ventures.filter((v) => v.past);
     text-transform: uppercase;
     color: var(--ink-faint);
   }
-
-  .ventures {
+  .tiles {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
   }
-  .venture {
-    padding: 1.2rem 1.3rem;
-    border: 1px solid var(--ink);
-    border-radius: 20px;
-    background: #fff;
+  @media (min-width: 720px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
   }
-  .venture-head {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.3rem 0.75rem;
-  }
-  .venture h3 {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .role {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .venture p {
-    margin: 0.4rem 0 0;
-    color: var(--ink-soft);
-  }
-  .venture .intro-video {
-    margin-top: 0.9rem;
-  }
-  .venture-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 0.7rem;
-  }
-  .venture-links a {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--ink);
+  section .intro-video {
+    max-width: 640px;
   }
 
   /* ---------- video ---------- */

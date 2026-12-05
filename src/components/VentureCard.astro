@@ -1,0 +1,126 @@
+---
+import type { Venture } from '../data/ventures';
+import { icons } from '../data/icons';
+
+interface Props {
+  venture: Venture;
+}
+
+const { venture: v } = Astro.props;
+const main = v.links[0]?.href;
+---
+
+<li class="tile">
+  <a class={`tile-img${v.imageBg ? ' contain' : ''}`} style={v.imageBg ? `background:${v.imageBg}` : undefined} href={main} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <img src={v.image} alt="" loading="lazy" decoding="async" />
+  </a>
+  <div class="tile-body">
+    {v.logo && <img class="badge" src={v.logo} alt="" width="44" height="44" loading="lazy" />}
+    <h3><a href={main} target="_blank" rel="noopener">{v.name}</a></h3>
+    {v.role && <p class="role">{v.role}</p>}
+    {v.links.length > 0 && (
+      <div class="tile-links">
+        {v.links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener" aria-label={`${v.name} ${l.label}`} title={l.label} set:html={icons[l.icon] ?? icons.website} />
+        ))}
+      </div>
+    )}
+  </div>
+</li>
+
+<style>
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ink);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  }
+  .tile-img {
+    display: block;
+    background: #e8e8e6;
+  }
+  .tile-img img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .tile-img.contain img {
+    object-fit: contain;
+  }
+  .tile-body {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1rem 1rem;
+  }
+  .badge {
+    position: absolute;
+    top: -22px;
+    left: 1rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--ink);
+    background: #fff;
+    object-fit: contain;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h3 a::after {
+    /* whole card is clickable via the name link */
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .role {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .tile-links {
+    position: relative; /* sits above the card-wide link */
+    z-index: 1;
+    display: flex;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+  }
+  .tile-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: #f0f0f0;
+    transition: transform 0.15s ease;
+  }
+  .tile-links a:hover {
+    transform: scale(1.12);
+  }
+  .tile-links :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+</style>
