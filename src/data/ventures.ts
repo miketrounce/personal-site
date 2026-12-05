@@ -45,7 +45,7 @@ export const ventures: Venture[] = [
   {
     name: 'Sunflower Gardens',
     role: 'Founder',
-    image: '/ventures/sunflower.jpg', // finished fence job
+    image: '/ventures/sunflower-fence.jpg', // finished fence job
     imagePos: 'center 30%',
     logo: '/ventures/sunflower-logo.svg',
     links: [
