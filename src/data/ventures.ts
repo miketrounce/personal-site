@@ -45,8 +45,7 @@ export const ventures: Venture[] = [
   {
     name: 'Sunflower Gardens',
     role: 'Founder',
-    image: '/ventures/sunflower-fence.jpg', // finished fence job
-    imagePos: 'center 30%',
+    image: '/ventures/sunflower-trees.jpg', // cleared plot under autumn trees, Camberley
     logo: '/ventures/sunflower-logo.svg',
     links: [
       { icon: 'website', label: 'Website', href: 'https://sunflower-gardens.co.uk/' },
