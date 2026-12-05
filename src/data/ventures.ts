@@ -61,12 +61,4 @@ export const ventures: Venture[] = [
     links: [{ icon: 'website', label: 'Website', href: 'https://exantedata.com/' }],
     past: true,
   },
-  {
-    name: 'The Greensman',
-    role: 'Helped Freddy grow',
-    image: '/ventures/greensman.jpg',
-    logo: '/ventures/greensman-logo.png',
-    links: [{ icon: 'website', label: 'Website', href: 'https://thegreensmanlandscaping.co.uk/' }],
-    past: true,
-  },
 ];
