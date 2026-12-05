@@ -12,7 +12,7 @@ const main = v.links[0]?.href;
 
 <li class="tile">
   <a class={`tile-img${v.imageBg ? ' contain' : ''}`} style={v.imageBg ? `background:${v.imageBg}` : undefined} href={main} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-    <img src={v.image} alt="" loading="lazy" decoding="async" />
+    <img src={v.image} alt="" loading="lazy" decoding="async" style={v.imagePos ? `object-position:${v.imagePos}` : undefined} />
   </a>
   <div class="tile-body">
     {v.logo && <img class="badge" src={v.logo} alt="" width="44" height="44" loading="lazy" />}

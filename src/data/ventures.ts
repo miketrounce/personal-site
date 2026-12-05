@@ -12,6 +12,7 @@ export interface Venture {
   name: string;
   role?: string; // Mike's part in it, e.g. 'Founder'
   image: string; // the big picture on the card
+  imagePos?: string; // CSS object-position to steer the crop, e.g. 'center 25%'
   imageBg?: string; // set for logos/banners: shows the whole image on this colour instead of cropping
   logo?: string; // small round badge
   links: VentureLink[];
@@ -44,7 +45,8 @@ export const ventures: Venture[] = [
   {
     name: 'Sunflower Gardens',
     role: 'Founder',
-    image: '/ventures/sunflower.jpg',
+    image: '/ventures/sunflower.jpg', // finished fence job
+    imagePos: 'center 30%',
     logo: '/ventures/sunflower-logo.svg',
     links: [
       { icon: 'website', label: 'Website', href: 'https://sunflower-gardens.co.uk/' },
