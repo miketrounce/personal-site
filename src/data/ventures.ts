@@ -50,7 +50,7 @@ export const ventures: Venture[] = [
     logo: '/ventures/sunflower-logo.svg',
     links: [
       { icon: 'website', label: 'Website', href: 'https://sunflower-gardens.co.uk/' },
-      // TODO: { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/…' },
+      { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596430593709' },
     ],
   },
   {
