@@ -43,12 +43,12 @@ export const ventures: Venture[] = [
     ],
   },
   {
-    name: 'Sunflower Gardens',
+    name: 'Sunflower Services',
     role: 'Founder',
     image: '/ventures/sunflower-trees.jpg', // cleared plot under autumn trees, Camberley
     logo: '/ventures/sunflower-logo.svg',
     links: [
-      { icon: 'website', label: 'Website', href: 'https://sunflower-gardens.co.uk/' },
+      { icon: 'website', label: 'Website', href: 'https://sunflower-services.co.uk/' },
       { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596430593709' },
     ],
   },
